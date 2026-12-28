@@ -1,6 +1,6 @@
 # Render Manifest Checker
 
-A dependency-free Node.js CLI that catches missing assets and invalid timeline ranges before you start a render. Version 0.1 checks a small JSON manifest. It doesn't render, decode, or modify media.
+A dependency-free Node.js CLI that catches missing assets and invalid timeline ranges before you start a render. The checker validates a small JSON manifest. It doesn't render, decode, or modify media.
 
 ## Quick start
 
@@ -48,6 +48,25 @@ JSON mode emits a single object with an `ok` boolean and a `diagnostics` array; 
 | 0 | Manifest passed, or help was displayed |
 | 1 | Parsed JSON failed validation |
 | 2 | Invalid invocation, unreadable file, or malformed JSON |
+
+## Render Doctor skill
+
+Render Doctor turns the checker's diagnostics into suggested next steps, with
+no edits or render jobs. Try it without an AI assistant:
+
+```sh
+node skills/render-doctor/scripts/doctor.mjs examples/valid.json
+node skills/render-doctor/scripts/doctor.mjs examples/invalid.json
+```
+
+The report is JSON: `ready`, `needs_fixes`, or `not_checked`. Each issue
+includes the exact field and a suggested next step. For example, an overlap
+can be resolved by moving or trimming a scene, depending on the edit.
+
+For an assistant that supports [Agent Skills](https://agentskills.io/specification),
+point it at [the bundled skill](skills/render-doctor/SKILL.md) and run its command
+from this checkout. Keep the checkout intact: the wrapper uses `src/cli.mjs`,
+so copying only `SKILL.md` does not install a standalone tool.
 
 ## License
 

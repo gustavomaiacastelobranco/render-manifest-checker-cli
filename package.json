@@ -1,6 +1,6 @@
 {
   "name": "render-manifest-checker",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Preflight a linear video timeline and its local assets before rendering.",
   "private": true,
   "type": "module",
