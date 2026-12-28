@@ -1,0 +1,15 @@
+{
+  "name": "render-manifest-checker",
+  "version": "0.1.0",
+  "description": "Preflight a linear video timeline and its local assets before rendering.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node src/cli.mjs"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT"
+}

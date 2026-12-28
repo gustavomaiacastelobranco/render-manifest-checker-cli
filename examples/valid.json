@@ -1,0 +1,20 @@
+{
+  "fps": 30,
+  "durationFrames": 90,
+  "scenes": [
+    {
+      "id": "intro",
+      "startFrame": 0,
+      "durationFrames": 30,
+      "assets": [
+        "fixtures/frame.svg"
+      ]
+    },
+    {
+      "id": "outro",
+      "startFrame": 30,
+      "durationFrames": 60,
+      "assets": []
+    }
+  ]
+}
